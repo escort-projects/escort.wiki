@@ -17,7 +17,7 @@ asyncCancel：异步执行cancel，执行完成时间可能晚于TM的事务完�
 异步执行部分，都会重试。
 
 ```JAVA
-@TccAction(commitMethod="commit",cancelMethod="cancel",asyncTry=false,asyncConfirm=true,asyncCancel=true)
+@TccAction(commitMethod="commit",cancelMethod="cancel",asyncConfirm=true,asyncCancel=true,retryMaxAttempts=3,retryPeriod=100L,retryMaxPeriod=1000L)
 public BusinessRsDTO try(BusinessQueryDTO query){
     return new BusinessRsDTO();
 }
